@@ -16,10 +16,10 @@ Dibangun di atas: [termux-reel-studio](https://github.com/Bimobudimantoro/termux
 > Ganti API key langsung dari chat bot, key tersimpan ke `.env` + file key.
 
 <p align="center">
-  <img src="docs/preview-bot-menu.png" alt="Menu utama bot di Telegram" width="360">
+  <img src="IMG-20261210-WA8784.jpg" alt="Menu utama bot di Telegram" width="360">
 </p>
 
-![Alur kerja: kirim .txt, ping Termux, render, MP4 kembali ke chat](docs/preview-flow.png)
+![Alur kerja: kirim .txt, ping Termux, render, MP4 kembali ke chat](IMG-20261210-WA6441.jpg)
 
 ---
 
@@ -488,9 +488,8 @@ termux-reels-video-bot-telegram/
 ├── voice.js             # drop-in src/voice.js: ElevenLabs (Adam) -> Gemini -> Edge
 ├── .env.example         # template konfigurasi
 ├── install.sh           # installer 1-click (studio + bot + .env + verifikasi)
-├── docs/
-│   ├── preview-bot-menu.png  # preview: menu utama bot di Telegram
-│   └── preview-flow.png      # preview: alur kerja render
+├── IMG-20261210-WA8784.jpg  # preview: menu utama bot di Telegram
+├── IMG-20261210-WA6441.jpg  # preview: alur kerja render
 └── README.md            # dokumen ini
 ```
 
