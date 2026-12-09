@@ -386,7 +386,7 @@ async function handleTxt(chatId, doc) {
         '📥 Download video di chat, lalu simpan ke galeri.');
 
       let caption = `🎬 <b>reel${nn}.mp4</b> · ${(size / 1048576).toFixed(1)} MB\n📥 Klik video → download → simpan ke galeri.`;
-      if (ex.caption) caption += `\n\n📝 <b>Caption:</b>\n${esc(ex.caption).slice(0, 800)}`;
+      if (ex.caption) caption += `\n\n📝 <b>Caption:</b>\n<pre>${esc(ex.caption).slice(0, 800)}</pre>`;
       try {
         await tgFile('sendVideo', { chat_id: chatId, caption, parse_mode: 'HTML', supports_streaming: true }, 'video', mp4Path, `reel${nn}.mp4`);
       } catch {

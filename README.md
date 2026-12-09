@@ -500,6 +500,14 @@ termux-reels-video-bot-telegram/
 
 ## 📝 Changelog
 
+### v2.1 (10 Des 2026) — caption sekali ketuk
+
+- Caption video sekarang dikirim dalam blok monospace (`<pre>`) — ketuk sekali
+  di Telegram langsung tersalin, tidak perlu blok manual.
+- `install.sh` sekarang selalu mengunduh ulang file bot dari repo, jadi
+  menjalankan installer lagi = update ke versi terbaru (`.env` tetap tidak
+  ditimpa).
+
 ### v2.0 (10 Des 2026) — audit & perombakan
 
 **Kritis (diperbaiki):**

@@ -35,13 +35,11 @@ echo ">> 2/4 Bot Telegram (dari repo ini)"
 mkdir -p ~/reel-bot
 cd ~/reel-bot
 for f in reel-bot-single.js voice.js .env.example; do
-  if [ ! -s "$f" ]; then
-    curl -fsSL -o "$f" "$BOT_RAW/$f" || {
-      echo "GAGAL: $f belum ada di repo $BOT_REPO."
-      echo "Pastikan file itu sudah di-push ke repo, lalu jalankan lagi skrip ini."
-      exit 1
-    }
-  fi
+  curl -fsSL -o "$f" "$BOT_RAW/$f" || {
+    echo "GAGAL: $f belum ada di repo $BOT_REPO."
+    echo "Pastikan file itu sudah di-push ke repo, lalu jalankan lagi skrip ini."
+    exit 1
+  }
 done
 cp voice.js ~/termux-reel-studio/src/voice.js
 
