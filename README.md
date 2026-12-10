@@ -500,6 +500,13 @@ termux-reels-video-bot-telegram/
 
 ## 📝 Changelog
 
+### v2.2 (10 Des 2026) — tombol menu kiri bawah
+
+- Bot sekarang mendaftarkan perintahnya sendiri ke Telegram saat jalan
+  (`setMyCommands`) — tombol menu kiri bawah muncul otomatis, tidak perlu
+  atur `/setcommands` manual di BotFather. Ketuk tombol itu untuk pindah
+  menu (`/menu`, `/ping`, `/status`, `/id`).
+
 ### v2.1 (10 Des 2026) — caption sekali ketuk
 
 - Caption video sekarang dikirim dalam blok monospace (`<pre>`) — ketuk sekali

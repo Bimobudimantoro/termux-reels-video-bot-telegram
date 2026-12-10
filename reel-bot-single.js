@@ -576,6 +576,17 @@ async function handleCallback(cq) {
 // ---------- long polling ----------
 async function main() {
   console.log(`🤖 Reel Bot jalan. OWNER=${OWNER || '(semua orang!)'} REEL_CMD=${REEL_CMD}`);
+  // Daftarkan perintah ke Telegram supaya tombol menu kiri bawah muncul.
+  // (Tanpa ini, Telegram menyembunyikan tombol menu dan hanya ada tombol emoji.)
+  try {
+    await tg('setMyCommands', { commands: [
+      { command: 'start', description: 'Menu utama' },
+      { command: 'menu', description: 'Menu utama' },
+      { command: 'ping', description: 'Cek Termux siap atau tidak' },
+      { command: 'status', description: 'Status render' },
+      { command: 'id', description: 'Tampilkan ID' },
+    ] });
+  } catch (e) { console.error('setMyCommands gagal:', e.message); }
   let offset = 0;
   for (;;) {
     try {
