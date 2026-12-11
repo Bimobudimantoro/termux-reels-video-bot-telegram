@@ -500,6 +500,15 @@ termux-reels-video-bot-telegram/
 
 ## 📝 Changelog
 
+### v2.4 (11 Des 2026) — judul YouTube terpisah dari deskripsi
+
+- Judul YouTube Shorts sekarang bagian sendiri di file
+  (`=== JUDUL YOUTUBE ===`), terpisah dari deskripsi
+  (`=== CAPTION YOUTUBE ===`). Bot mengirim **empat pesan mono**:
+  Judul YouTube, Deskripsi YouTube, Caption TikTok, Caption Instagram —
+  judul bisa disalin sendiri ke kolom judul, tidak menyatu dengan
+  deskripsi.
+
 ### v2.3 (11 Des 2026) — caption 3 platform terpisah
 
 - File reel sekarang bisa membawa **tiga caption sekaligus** (YouTube,
