@@ -500,6 +500,17 @@ termux-reels-video-bot-telegram/
 
 ## 📝 Changelog
 
+### v2.3 (11 Des 2026) — caption 3 platform terpisah
+
+- File reel sekarang bisa membawa **tiga caption sekaligus** (YouTube,
+  TikTok, Instagram) dengan penanda `=== CAPTION YOUTUBE ===`,
+  `=== CAPTION TIKTOK ===`, `=== CAPTION INSTAGRAM ===`, ditutup
+  `=== AKHIR CAPTION ===`. Bot mengirim video, lalu **tiga pesan mono
+  terpisah** — tiap caption punya tombol SALIN KODE sendiri, salin
+  satu-satu tanpa tercampur.
+- File lama dengan satu `=== CAPTION ===` tetap jalan seperti sebelumnya
+  (caption menempel di pesan video).
+
 ### v2.2 (10 Des 2026) — tombol menu kiri bawah
 
 - Bot sekarang mendaftarkan perintahnya sendiri ke Telegram saat jalan

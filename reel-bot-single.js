@@ -45,15 +45,27 @@ function extractReel(text) {
     return { ok: false, error: 'HTML ditemukan tapi bukan reel valid (butuh window.SCENES + window.seek).' };
   }
 
-  // Caption: bagian antara penanda CAPTION dan penanda akhir.
-  let caption = '';
-  const cap = last.match(/===\s*(?:END\s+|AKHIR\s+)?CAPTION\s*===([\s\S]*?)(?:===\s*(?:END|AKHIR)\s+CAPTION\s*===|<\/body>|$)/i);
-  if (cap) caption = cap[1].replace(/<[^>]+>/g, ' ').replace(/[ \t]+/g, ' ').trim().slice(0, 900);
-  if (!caption) {
-    const outside = text.replace(last, '').match(/===\s*(?:END\s+|AKHIR\s+)?CAPTION\s*===([\s\S]*?)(?:===|$)/i);
-    if (outside) caption = outside[1].replace(/<[^>]+>/g, ' ').replace(/[ \t]+/g, ' ').trim().slice(0, 900);
+  // Caption: dukung 3 versi per platform (Hari 33 ke atas) —
+  // === CAPTION YOUTUBE === ... === CAPTION TIKTOK === ... === CAPTION INSTAGRAM === ... === AKHIR CAPTION ===
+  // Tiap versi dikirim sebagai pesan mono terpisah biar bisa disalin satu-satu.
+  // File lama dengan satu === CAPTION === tetap jalan seperti sebelumnya.
+  const cleanCap = s => s.replace(/<[^>]+>/g, ' ').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim().slice(0, 1500);
+  const captions = [];
+  for (const [key, label] of [['YOUTUBE', 'YouTube'], ['TIKTOK', 'TikTok'], ['INSTAGRAM', 'Instagram']]) {
+    const m = last.match(new RegExp('===\\s*CAPTION\\s+' + key + '\\s*===([\\s\\S]*?)(?:===\\s*(?:CAPTION\\s+\\w+|AKHIR\\s+CAPTION)\\s*===|<\\/body>|$)', 'i'));
+    if (m && cleanCap(m[1])) captions.push({ label, text: cleanCap(m[1]) });
   }
-  return { ok: true, html: last, caption };
+  if (!captions.length) {
+    let caption = '';
+    const cap = last.match(/===\s*(?:END\s+|AKHIR\s+)?CAPTION\s*===([\s\S]*?)(?:===\s*(?:END|AKHIR)\s+CAPTION\s*===|<\/body>|$)/i);
+    if (cap) caption = cleanCap(cap[1]);
+    if (!caption) {
+      const outside = text.replace(last, '').match(/===\s*(?:END\s+|AKHIR\s+)?CAPTION\s*===([\s\S]*?)(?:===|$)/i);
+      if (outside) caption = cleanCap(outside[1]);
+    }
+    if (caption) captions.push({ label: 'Caption', text: caption });
+  }
+  return { ok: true, html: last, caption: captions.length ? captions[0].text : '', captions };
 }
 
 
@@ -386,11 +398,19 @@ async function handleTxt(chatId, doc) {
         '📥 Download video di chat, lalu simpan ke galeri.');
 
       let caption = `🎬 <b>reel${nn}.mp4</b> · ${(size / 1048576).toFixed(1)} MB\n📥 Klik video → download → simpan ke galeri.`;
-      if (ex.caption) caption += `\n\n📝 <b>Caption:</b>\n<pre>${esc(ex.caption).slice(0, 800)}</pre>`;
+      const caps = ex.captions && ex.captions.length ? ex.captions : (ex.caption ? [{ label: 'Caption', text: ex.caption }] : []);
+      if (caps.length === 1) caption += `\n\n📝 <b>Caption:</b>\n<pre>${esc(caps[0].text).slice(0, 800)}</pre>`;
+      if (caps.length > 1) caption += `\n\n📝 Caption ${caps.length} platform di bawah — salin satu-satu pakai tombol SALIN KODE.`;
       try {
         await tgFile('sendVideo', { chat_id: chatId, caption, parse_mode: 'HTML', supports_streaming: true }, 'video', mp4Path, `reel${nn}.mp4`);
       } catch {
         await tgFile('sendDocument', { chat_id: chatId, caption }, 'document', mp4Path, `reel${nn}.mp4`);
+      }
+      // caption per platform: satu pesan mono per platform (YouTube / TikTok / Instagram)
+      if (caps.length > 1) {
+        for (const c of caps) {
+          await say(chatId, `📝 <b>Caption ${c.label}:</b>\n<pre>${esc(c.text)}</pre>`);
+        }
       }
       state.nextReel = n + 1;
       state.renders[today()] = count + 1;
